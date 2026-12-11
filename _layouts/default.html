@@ -1,0 +1,122 @@
+{%- assign c = site.data.content -%}
+{%- assign home = '/' | relative_url -%}
+{%- if page.url == '/' -%}{%- assign nav_base = '' -%}{%- else -%}{%- assign nav_base = home -%}{%- endif -%}
+{%- assign page_title = page.seo_title | default: page.title | default: site.title -%}
+{%- assign page_desc = page.description | default: site.description -%}
+{%- assign page_image = page.image | default: '/assets/hero-image.webp' | absolute_url -%}
+<!doctype html>
+<html lang="nl">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>{{ page_title }}</title>
+        <meta name="description" content="{{ page_desc | strip_html | escape }}" />
+        <link rel="canonical" href="{{ page.url | absolute_url }}" />
+        <meta name="robots" content="index, follow, max-image-preview:large" />
+        <meta name="theme-color" content="#163626" />
+
+        <meta property="og:site_name" content="Burgerinitiatief Leyduin" />
+        <meta property="og:type" content="{% if page.layout == 'artikel' %}article{% else %}website{% endif %}" />
+        <meta property="og:locale" content="nl_NL" />
+        <meta property="og:url" content="{{ page.url | absolute_url }}" />
+        <meta property="og:title" content="{{ page_title | escape }}" />
+        <meta property="og:description" content="{{ page_desc | strip_html | escape }}" />
+        <meta property="og:image" content="{{ page_image }}" />
+        <meta property="og:image:alt" content="{{ page.image_alt | default: 'Voetgangerstunnel Leyduin burgerinitiatief Heemstede' | escape }}" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="{{ page_title | escape }}" />
+        <meta name="twitter:description" content="{{ page_desc | strip_html | escape }}" />
+        <meta name="twitter:image" content="{{ page_image }}" />
+
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@graph": [
+                    {
+                        "@type": "Organization",
+                        "@id": "{{ '/#organisatie' | absolute_url }}",
+                        "name": "Burgerinitiatief Leyduin",
+                        "url": "{{ '/' | absolute_url }}",
+                        "logo": "{{ '/assets/favicon.svg' | absolute_url }}",
+                        "description": "Burgerinitiatief voor een veilige voetgangerstunnel bij Leyduin in Heemstede.",
+                        "areaServed": "Heemstede"
+                    },
+                    {
+                        "@type": "WebSite",
+                        "name": "Burgerinitiatief Leyduin",
+                        "url": "{{ '/' | absolute_url }}",
+                        "inLanguage": "nl-NL"
+                    }{% if page.layout == 'artikel' %},
+                    {
+                        "@type": "NewsArticle",
+                        "headline": {{ page.title | jsonify }},
+                        "description": {{ page.description | jsonify }},
+                        "datePublished": "{{ page.date | date_to_xmlschema }}",
+                        "image": "{{ page_image }}",
+                        "author": { "@id": "{{ '/#organisatie' | absolute_url }}" },
+                        "publisher": { "@id": "{{ '/#organisatie' | absolute_url }}" },
+                        "mainEntityOfPage": "{{ page.url | absolute_url }}"
+                    }{% endif %}
+                ]
+            }
+        </script>
+
+        <!-- Cloudflare Web Analytics -->
+        <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b4145e2555cc41b3b263054e181cfe12"}'></script>
+
+        <link rel="icon" type="image/png" href="{{ '/favicon-96x96.png' | relative_url }}" sizes="96x96" />
+        <link rel="icon" type="image/svg+xml" href="{{ '/favicon.svg' | relative_url }}" />
+        <link rel="shortcut icon" href="{{ '/favicon.ico' | relative_url }}" />
+        <link rel="apple-touch-icon" sizes="180x180" href="{{ '/apple-touch-icon.png' | relative_url }}" />
+        <meta name="apple-mobile-web-app-title" content="Tunnel Leyduin" />
+        <link rel="manifest" href="{{ '/site.webmanifest' | relative_url }}" />
+
+        <link rel="preload" href="{{ '/assets/fonts/inter-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin />
+        <link rel="preload" href="{{ '/assets/fonts/source-serif-4-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin />
+        <link rel="stylesheet" href="{{ '/style.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
+    </head>
+    <body data-deadline="{{ c.schrijf.deadline }}">
+        <a class="skip-link" href="#inhoud">Naar de inhoud</a>
+
+        {% if c.banner.show %}
+        <div class="banner" data-until-deadline>
+            <div class="banner-inner">
+                <span class="banner-text">{% include icon.html name="calendar" size=18 %}{{ c.banner.text }}</span>
+                <span data-countdown="long"></span>
+                <a href="{{ nav_base }}#schrijf">{{ c.banner.link_label }}</a>
+            </div>
+        </div>
+        {% endif %}
+
+        <nav class="main-nav" aria-label="Hoofdnavigatie">
+            <div class="nav-inner">
+                <a href="{{ home }}" class="nav-logo">
+                    <img src="{{ '/assets/favicon.svg' | relative_url }}" alt="" width="34" height="34" />
+                    <span>Burgerinitiatief Leyduin</span>
+                </a>
+                <button class="nav-toggle" type="button" aria-label="Menu openen" aria-expanded="false" aria-controls="nav-links">
+                    <span></span><span></span><span></span>
+                </button>
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="{{ nav_base }}#actueel"{% if page.layout == 'artikel' %} aria-current="page"{% endif %}>Actueel</a></li>
+                    <li><a href="{{ nav_base }}#probleem">Het probleem</a></li>
+                    <li><a href="{{ nav_base }}#oplossing">De oplossing</a></li>
+                    <li><a href="{{ nav_base }}#tijdlijn">Tijdlijn</a></li>
+                    <li><a href="{{ nav_base }}#steun">Steun</a></li>
+                    <li><a href="{% if page.layout == 'artikel' %}#schrijf{% else %}{{ nav_base }}#schrijf{% endif %}" class="btn btn-accent btn-pill">Schrijf de raad</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        {{ content }}
+
+        <footer class="site-footer">
+            <div class="container footer-inner">
+                <p>&copy; 2025&ndash;{{ site.time | date: '%Y' }} Burgerinitiatief Leyduin, Heemstede. {{ c.footer.disclaimer }}</p>
+                <p>Website door <a href="https://github.com/bitwessel" target="_blank" rel="noopener">bitwessel</a></p>
+            </div>
+        </footer>
+
+        <script src="{{ '/script.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+    </body>
+</html>

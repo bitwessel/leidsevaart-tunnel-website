@@ -1,793 +1,232 @@
 ---
+layout: default
+title: Voetgangerstunnel Leyduin – Burgerinitiatief Heemstede
+description: Burgerinitiatief voor een veilige voetgangerstunnel bij Leyduin in Heemstede. Schrijf de gemeenteraad vóór 16 december.
 ---
-<!doctype html>
-<html lang="nl">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+{%- assign c = site.data.content -%}
+{%- assign featured = site.posts.first -%}
 
-        <title>Voetgangerstunnel Leyduin – Burgerinitiatief Heemstede</title>
-        <meta
-            name="description"
-            content="Burgerinitiatief voor een veilige voetgangerstunnel bij Leyduin in Heemstede. Herstel de directe, veilige verbinding voor wandelaars."
-        />
+<header class="hero" id="top">
+    <div class="container hero-inner">
+        <div class="hero-text">
+            <p class="eyebrow">{{ c.hero.eyebrow }}</p>
+            <h1>{{ c.hero.title }}</h1>
+            <p class="hero-lead">{{ c.hero.lead }}</p>
+            <div class="btn-row">
+                <a href="#schrijf" class="btn btn-accent">{% include icon.html name="mail" size=20 %}{{ c.hero.btn_primary }}</a>
+                <a href="#actueel" class="btn btn-outline">{{ c.hero.btn_secondary }}</a>
+            </div>
+            <dl class="hero-stats">
+                {% for stat in c.hero.stats %}
+                <div{% if forloop.last %} class="is-accent"{% endif %}><dt>{{ stat.value }}</dt><dd>{{ stat.label }}</dd></div>
+                {% endfor %}
+            </dl>
+        </div>
+        <figure class="hero-figure">
+            <img src="{{ '/assets/hero-image.webp' | relative_url }}" width="1264" height="848" alt="Illustratie: gezin met kinderwagen bij het afgesloten hek naast het spoor, met een bord 'Voor een veilige doorgang!'" fetchpriority="high" />
+            <figcaption class="hero-badge"><strong>{{ c.hero.badge_title }}</strong><span>{{ c.hero.badge_text }}</span></figcaption>
+        </figure>
+    </div>
+</header>
 
-        <!-- Canonical -->
-        <link rel="canonical" href="https://burgerinitiatief-leyduin.nl/" />
+<main id="inhoud">
+    {% if featured %}
+    <!-- ACTUEEL -->
+    <section id="actueel" class="section section-white">
+        <div class="container">
+            <p class="eyebrow eyebrow-accent">{{ c.actueel.kicker }}</p>
+            <div class="news">
+                <figure class="clipping">
+                    <a href="{{ featured.url | relative_url }}" class="clipping-paper">
+                        <img src="{{ featured.image | relative_url }}" alt="{{ featured.image_alt | escape }}" width="913" height="1640" loading="lazy" />
+                    </a>
+                    <figcaption>{{ featured.image_caption }}</figcaption>
+                </figure>
+                <div class="news-body">
+                    <h2>{{ featured.title }}</h2>
+                    <p class="lead">{{ featured.description }}</p>
+                    {% if featured.quote %}<blockquote class="pull-quote">{{ featured.quote }}</blockquote>{% endif %}
+                    {% if featured.highlights %}
+                    <ul class="dot-list">
+                        {% for h in featured.highlights %}<li>{{ h }}</li>{% endfor %}
+                    </ul>
+                    {% endif %}
+                    <div class="btn-row">
+                        <a href="{{ featured.url | relative_url }}" class="btn btn-primary">{{ c.actueel.read_more }}{% include icon.html name="arrow-right" size=18 %}</a>
+                        {% if featured.pdf_url %}<a href="{{ featured.pdf_url }}" class="text-link" target="_blank" rel="noopener">{{ c.actueel.pdf_label }}</a>{% endif %}
+                    </div>
 
-        <!-- Robots -->
-        <meta name="robots" content="index, follow, max-image-preview:large" />
+                    {% if c.actueel.earlier %}
+                    <h3 class="list-heading">{{ c.actueel.earlier_title }}</h3>
+                    <ul class="news-list">
+                        {% for item in c.actueel.earlier %}
+                        <li><span class="news-date">{{ item.date }}</span><span>{{ item.text }} {% if item.url %}<a href="{{ item.url }}" target="_blank" rel="noopener">{{ item.url_label | default: 'Bron' }}</a>{% endif %}</span></li>
+                        {% endfor %}
+                    </ul>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </section>
+    {% endif %}
 
-        <!-- Open Graph -->
-        <meta property="og:site_name" content="Burgerinitiatief Leyduin" />
-        <meta property="og:type" content="website" />
-        <meta property="og:locale" content="nl_NL" />
-        <meta
-            property="og:url"
-            content="https://burgerinitiatief-leyduin.nl/"
-        />
-        <meta
-            property="og:title"
-            content="Voetgangerstunnel Leyduin – Burgerinitiatief Heemstede"
-        />
-        <meta
-            property="og:description"
-            content="Burgerinitiatief voor een veilige voetgangerstunnel bij Leyduin in Heemstede. Herstel de directe, veilige verbinding voor wandelaars."
-        />
-        <meta property="og:image" content="https://burgerinitiatief-leyduin.nl/assets/hero-image.webp" />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-        <meta property="og:image:type" content="image/webp" />
-        <meta property="og:image:alt" content="Voetgangerstunnel Leyduin burgerinitiatief Heemstede" />
+    <!-- SCHRIJF DE RAAD -->
+    <section id="schrijf" class="section section-dark">
+        <div class="container split">
+            <div>
+                <p class="eyebrow eyebrow-light">{{ c.schrijf.kicker }}<span data-countdown="short" class="countdown-sep"></span></p>
+                <h2>{{ c.schrijf.title }}</h2>
+                <p class="lead">{{ c.schrijf.lead }}</p>
+                <ol class="steps">
+                    {% for step in c.schrijf.steps %}
+                    <li><span class="step-num">{{ forloop.index }}</span><span><strong>{{ step.title }}</strong> {{ step.text }}{% if forloop.last %} <a href="mailto:{{ c.schrijf.email }}">{{ c.schrijf.email }}</a>{% endif %}</span></li>
+                    {% endfor %}
+                </ol>
+                <p class="small-note">{{ c.schrijf.privacy_note }}</p>
+            </div>
+            <div class="letter-card">
+                <div class="letter-head">
+                    <h3>{{ c.schrijf.letter_title }}</h3>
+                    <span>Aan: {{ c.schrijf.email }}</span>
+                </div>
+                <p class="letter-text" id="letter-text">{{ c.schrijf.letter }}</p>
+                <div class="btn-row">
+                    <a href="{% include mailto.html %}" class="btn btn-accent btn-grow">{% include icon.html name="mail" size=20 %}{{ c.schrijf.btn_mail }}</a>
+                    <button type="button" class="btn btn-outline btn-grow" data-copy-target="letter-text" data-copied-label="{{ c.schrijf.copied }}" hidden>{{ c.schrijf.btn_copy }}</button>
+                </div>
+            </div>
+        </div>
+    </section>
 
-        <!-- Twitter -->
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta
-            name="twitter:title"
-            content="Voetgangerstunnel Leyduin – Burgerinitiatief Heemstede"
-        />
-        <meta
-            name="twitter:description"
-            content="Burgerinitiatief voor een veilige voetgangerstunnel bij Leyduin in Heemstede. Herstel de directe, veilige verbinding voor wandelaars tussen Heemstede en Buitenplaats Leyduin."
-        />
-        <meta name="twitter:image" content="https://burgerinitiatief-leyduin.nl/assets/hero-image.webp" />
-
-        <!-- Structured data -->
-        <script type="application/ld+json">
-            {
-                "@context": "https://schema.org",
-                "@graph": [
-                    {
-                        "@type": "Organization",
-                        "name": "Burgerinitiatief Leyduin",
-                        "url": "https://burgerinitiatief-leyduin.nl/",
-                        "logo": {
-                            "@type": "ImageObject",
-                            "url": "https://burgerinitiatief-leyduin.nl/assets/favicon.svg"
-                        },
-                        "description": "Burgerinitiatief voor een veilige voetgangerstunnel bij Leyduin in Heemstede.",
-                        "areaServed": "Heemstede",
-                        "inLanguage": "nl-NL"
-                    },
-                    {
-                        "@type": "WebSite",
-                        "name": "Burgerinitiatief Leyduin",
-                        "url": "https://burgerinitiatief-leyduin.nl/"
-                    },
-                    {
-                        "@type": "Event",
-                        "@id": "https://burgerinitiatief-leyduin.nl/#verkiezingen",
-                        "name": "Gemeenteraadsverkiezingen Heemstede 2026",
-                        "description": "Verkiezing van de gemeenteraad in Heemstede op woensdag 18 maart 2026.",
-                        "startDate": "2026-03-18",
-                        "endDate": "2026-03-18",
-                        "eventStatus": "https://schema.org/EventScheduled",
-                        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-                        "location": {
-                            "@type": "Place",
-                            "name": "Heemstede",
-                            "address": {
-                            "@type": "PostalAddress",
-                            "addressLocality": "Heemstede",
-                            "addressRegion": "Noord-Holland",
-                            "addressCountry": "NL"
-                            }
-                        },
-                        "organizer": {
-                            "@type": "GovernmentOrganization",
-                            "name": "Gemeente Heemstede",
-                            "url": "https://www.heemstede.nl/verkiezingen"
-                        }
-                    },
-                    {
-                        "@type": "ItemList",
-                        "name": "Hoofdnavigatie",
-                        "itemListElement": [
-                            {
-                                "@type": "SiteNavigationElement",
-                                "position": 1,
-                                "name": "Burgerinitiatief",
-                                "url": "https://burgerinitiatief-leyduin.nl/#toegang"
-                            },
-                            {
-                                "@type": "SiteNavigationElement",
-                                "position": 2,
-                                "name": "Gevolgen",
-                                "url": "https://burgerinitiatief-leyduin.nl/#gevolgen"
-                            },
-                            {
-                                "@type": "SiteNavigationElement",
-                                "position": 3,
-                                "name": "Waarom een tunneltje?",
-                                "url": "https://burgerinitiatief-leyduin.nl/#doel"
-                            },
-                            {
-                                "@type": "SiteNavigationElement",
-                                "position": 4,
-                                "name": "Ondersteuning",
-                                "url": "https://burgerinitiatief-leyduin.nl/#ondersteuning"
-                            },
-                            {
-                                "@type": "SiteNavigationElement",
-                                "position": 5,
-                                "name": "Leyduin foto's",
-                                "url": "https://burgerinitiatief-leyduin.nl/#leyduin"
-                            },
-                            {
-                                "@type": "SiteNavigationElement",
-                                "position": 6,
-                                "name": "Verkiezingen",
-                                "url": "https://burgerinitiatief-leyduin.nl/#verkiezingen"
-                            },
-                            {
-                                "@type": "SiteNavigationElement",
-                                "position": 7,
-                                "name": "Terugblik",
-                                "url": "https://burgerinitiatief-leyduin.nl/#eerdere-plannen"
-                            },
-                            {
-                                "@type": "SiteNavigationElement",
-                                "position": 8,
-                                "name": "Planning",
-                                "url": "https://burgerinitiatief-leyduin.nl/#planning"
-                            },
-                            {
-                                "@type": "SiteNavigationElement",
-                                "position": 9,
-                                "name": "Contact",
-                                "url": "https://burgerinitiatief-leyduin.nl/#contact"
-                            }
-                        ]
-                    }
-                ]
-            }
-        </script>
-
-        <!-- Cloudflare Web Analytics -->
-        <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b4145e2555cc41b3b263054e181cfe12"}'></script>
-        <!-- End Cloudflare Web Analytics -->
-
-        <!-- Optional: keywords/author (niet belangrijk voor Google, maar kan blijven) -->
-        <meta name="author" content="Burgerinitiatief Leyduin" />
-        <meta
-            name="keywords"
-            content="Leyduin, tunnel, Heemstede, burgerinitiatief, NABO, spoorwegovergang, voetgangerstunnel, Leidsevaart"
-        />
-
-        <!-- Favicons -->
-        <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
-        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-        <link rel="shortcut icon" href="/favicon.ico" />
-        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-        <meta name="apple-mobile-web-app-title" content="Tunnel Leyduin" />
-        <link rel="manifest" href="/site.webmanifest" />
-
-        <!-- Image structured data for better indexing -->
-        <script type="application/ld+json">
-        {
-            "@context": "https://schema.org",
-            "@type": "ImageObject",
-            "contentUrl": "https://burgerinitiatief-leyduin.nl/assets/hero-image.webp",
-            "url": "https://burgerinitiatief-leyduin.nl/assets/hero-image.webp",
-            "name": "Voetgangerstunnel Leyduin burgerinitiatief Heemstede",
-            "description": "Hero afbeelding van het burgerinitiatief voor een veilige voetgangerstunnel bij Leyduin in Heemstede",
-            "license": "https://burgerinitiatief-leyduin.nl/",
-            "acquireLicensePage": "https://burgerinitiatief-leyduin.nl/#contact"
-        }
-        </script>
-
-        <link rel="stylesheet" href="{{ '/style.css' | relative_url }}" />
-    </head>
-    <body>
-        <!-- NAVIGATIE -->
-        <nav class="main-nav" aria-label="Hoofdnavigatie">
-            <div class="nav-inner">
-                <a href="#" class="nav-logo" aria-label="Naar bovenkant pagina">
-                    <img src="{{ '/assets/favicon.svg' | relative_url }}" alt="" class="nav-logo-icon"> Burgerinitiatief Leyduin
-                </a>
-                <button
-                    class="nav-toggle"
-                    aria-label="Menu openen"
-                    aria-expanded="false"
-                >
-                    <span></span><span></span><span></span>
-                </button>
-                <ul class="nav-links">
-                    <li><a href="#toegang">Burgerinitiatief</a></li>
-                    <li><a href="#gevolgen">Gevolgen</a></li>
-                    <li><a href="#doel">Waarom een tunneltje?</a></li>
-                    <li><a href="#ondersteuning">Ondersteuning</a></li>
-                    <li><a href="#leyduin">Leyduin foto's</a></li>
-                    <li><a href="#verkiezingen">Verkiezingen</a></li>
-                    <li><a href="#eerdere-plannen">Terugblik</a></li>
-                    <li><a href="#planning">Planning</a></li>
-                    <li><a href="#contact">Contact</a></li>
+    <!-- HET PROBLEEM -->
+    <section id="probleem" class="section">
+        <div class="container">
+            <p class="eyebrow">{{ c.probleem.kicker }}</p>
+            <h2 class="measure">{{ c.probleem.title }}</h2>
+            <p class="lead measure-wide">{{ c.probleem.intro }}</p>
+            <div class="split split-top">
+                <div class="photo-pair">
+                    <figure>
+                        <img src="{{ '/assets/smalle-en-drukke-manpadslaan.webp' | relative_url }}" alt="De smalle en drukke Manpadslaan, de huidige omleiding voor wandelaars" loading="lazy" width="1600" height="1200" />
+                        <figcaption>{{ c.probleem.img_caption_manpad }}</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="{{ '/assets/bord-verboden.webp' | relative_url }}" alt="Verbodsbord bij de gesloten overweg bij Leyduin" loading="lazy" width="1200" height="1600" />
+                        <figcaption>{{ c.probleem.img_caption_verboden }}</figcaption>
+                    </figure>
+                </div>
+                <ul class="problem-list">
+                    {% for item in c.probleem.items %}
+                    <li><span class="problem-label">{{ item.label }}</span><span><strong>{{ item.title }}</strong> {{ item.text }}</span></li>
+                    {% endfor %}
                 </ul>
             </div>
-        </nav>
+        </div>
+    </section>
 
-        <!-- HERO -->
-        {% assign c = site.data.content %}
-        <header class="hero" id="hero">
-            <div class="hero-inner">
-                <div class="hero-text">
-                    <span class="hero-eyebrow">{{ c.hero.eyebrow }}</span>
-                    <h1>{{ c.hero.title }}</h1>
-                    <p class="hero-lead">{{ c.hero.lead }}</p>
-                    <div class="hero-actions">
-                        <a href="#doel" class="btn btn-primary">{{ c.hero.btn_primary }}</a>
-                        <a href="#contact" class="btn btn-secondary">{{ c.hero.btn_secondary }}</a>
-                    </div>
-                    <ul class="hero-stats">
-                        {% for stat in c.hero.stats %}
-                        <li><b>{{ stat.value }}</b><span>{{ stat.label }}</span></li>
-                        {% endfor %}
-                    </ul>
+    <!-- DE OPLOSSING -->
+    <section id="oplossing" class="section section-alt">
+        <div class="container">
+            <div class="split split-center">
+                <div>
+                    <p class="eyebrow">{{ c.oplossing.kicker }}</p>
+                    <h2>{{ c.oplossing.title }}</h2>
+                    <p class="lead">{{ c.oplossing.para_1 }}</p>
+                    <p class="lead">{{ c.oplossing.para_2 }}</p>
                 </div>
-
-                <figure class="hero-figure">
-                    <img
-                        src="{{ '/assets/hero-image.webp' | relative_url }}"
-                        width="1264"
-                        height="848"
-                        alt="Illustratie: gezin met kinderwagen bij het afgesloten hek naast het spoor, met een bord 'Voor een veilige doorgang!'"
-                        fetchpriority="high"
-                    />
-                    <div class="hero-badge" aria-hidden="true">
-                        <span class="hero-badge-icon">!</span>
-                        <span>{{ c.hero.badge_title }}<small>{{ c.hero.badge_text }}</small></span>
-                    </div>
+                <figure class="rounded-figure">
+                    <img src="{{ '/assets/nieuwe-plek-tunnel.webp' | relative_url }}" alt="Het weiland naast het pompstation aan de Leidsevaartweg, de beoogde plek voor de voetgangerstunnel" loading="lazy" width="1600" height="1200" />
+                    <figcaption>{{ c.oplossing.img_caption }}</figcaption>
                 </figure>
             </div>
-            <a class="hero-scroll" href="#toegang">{{ c.hero.scroll_label }}</a>
-        </header>
-
-        <main>
-            <!-- TOEGANG TOT BUITENPLAATS LEYDUIN -->
-            <section id="toegang" class="section">
-                <div class="container">
-                    <h2>{{ c.toegang.title }}</h2>
-
-                    <p>{{ c.toegang.para_1 }}</p>
-                    <p>{{ c.toegang.para_2 }}</p>
-                </div>
-            </section>
-
-            <!-- GEVOLGEN VAN DE SLUITING -->
-            <section id="gevolgen" class="section section-alt">
-                <div class="container">
-                    <h2>{{ c.gevolgen.title }}</h2>
-
-                    <div class="two-col-figures">
-                        <figure class="section-figure">
-                            <img
-                                src="{{ '/assets/smalle-en-drukke-manpadslaan.webp' | relative_url }}"
-                                alt="De smalle en drukke Manpadslaan, de huidige omleiding voor wandelaars naar Leyduin"
-                                loading="lazy"
-                            />
-                            <figcaption>{{ c.gevolgen.img_caption_manpad }}</figcaption>
-                        </figure>
-                        <figure class="section-figure">
-                            <img
-                                src="{{ '/assets/bord-verboden.webp' | relative_url }}"
-                                alt="Bord bij de gesloten onbewaakte spoorwegovergang NABO bij Leyduin"
-                                loading="lazy"
-                            />
-                            <figcaption>{{ c.gevolgen.img_caption_verboden }}</figcaption>
-                        </figure>
-                    </div>
-
-                    <p>{{ c.gevolgen.intro }}</p>
-
-                    <ul class="check-list negative">
-                        {% for item in c.gevolgen.items %}
-                        <li>{{ item }}</li>
-                        {% endfor %}
-                    </ul>
-                    
-                    <p class="emphasis-block">
-                        <strong>{{ c.gevolgen.emphasis }}</strong>
-                    </p>
-                    
-                </div>
-            </section>
-            
-            <!-- DOEL VAN HET BURGERINITIATIEF -->
-            <section id="doel" class="section">
-                <div class="container">
-                    <h2>{{ c.doel.title }}</h2>
-                    
-                    <p>{{ c.doel.para_1 }}</p>
-                    <p>{{ c.doel.para_2 }}</p>
-
-                    <h3>{{ c.doel.cards_title }}</h3>
-
-                    <div class="card-grid">
-                        {% for card in c.doel.cards %}
-                        <article class="card">
-                            <div class="card-icon" aria-hidden="true">
-                                {{ card.icon }}
-                            </div>
-                            <h3>{{ card.title }}</h3>
-                            <p>{{ card.text }}</p>
-                        </article>
-                        {% endfor %}
-                    </div>
-                </div>
-            </section>
-
-            <!-- ONDERSTEUNING -->
-            <section id="ondersteuning" class="section section-alt">
-                <div class="container">
-                    <h2>Ondersteuning</h2>
-                    <p>Het plan in het Burgerinitiatief wordt ondersteund door onder andere:</p>
-                    <div class="logo-carousel-wrapper" aria-label="Ondersteunende organisaties">
-                        <div class="logo-carousel-track">
-                            <!-- set 1 -->
-                            <a href="https://www.wandelnet.nl/" target="_blank" rel="noopener" class="logo-carousel-item" aria-label="Wandelnet">
-                                <img src="https://www.wandelnet.nl/ui/wandelnet/img/logo.svg" alt="Wandelnet logo" onerror="this.style.display='none'" />
-                                <span>Wandelnet</span>
-                            </a>
-                            <a href="https://tevoet.nl/" target="_blank" rel="noopener" class="logo-carousel-item" aria-label="TeVoet">
-                                <img src="https://tevoet.nl/images/TeVoet-logo.jpg" alt="TeVoet logo" onerror="this.style.display='none'" />
-                                <span>TeVoet</span>
-                            </a>
-                            <a href="https://www.landschapnoordholland.nl/" target="_blank" rel="noopener" class="logo-carousel-item" aria-label="Landschap Noord-Holland">
-                                <img src="https://www.landschapnoordholland.nl/themes/lnh/images/logo-corporate.svg" alt="Landschap Noord-Holland logo" onerror="this.style.display='none'" />
-                                <span>Landschap Noord-Holland</span>
-                            </a>
-                            <a href="https://www.fietsplatform.nl/2024/02/15/noofzaak-tunnel-leyduin/" target="_blank" rel="noopener" class="logo-carousel-item" aria-label="Fietsplatform">
-                                <img src="https://www.fietsplatform.nl/wp-content/uploads/2023/02/logo_FP_RGB.jpg " alt="Fietsplatform logo" onerror="this.style.display='none'" />
-                                <span>Fietsplatform</span>
-                            </a>
-                            <!-- set 2 (duplicate for seamless loop — hidden on mobile) -->
-                            <div class="logo-carousel-clone" aria-hidden="true">
-                            <a href="https://www.wandelnet.nl/" target="_blank" rel="noopener" class="logo-carousel-item" tabindex="-1">
-                                <img src="https://www.wandelnet.nl/ui/wandelnet/img/logo.svg" alt="" onerror="this.style.display='none'" />
-                                <span>Wandelnet</span>
-                            </a>
-                            <a href="https://tevoet.nl/" target="_blank" rel="noopener" class="logo-carousel-item" tabindex="-1">
-                                <img src="https://tevoet.nl/images/TeVoet-logo.jpg" alt="" onerror="this.style.display='none'" />
-                                <span>TeVoet</span>
-                            </a>
-                            <a href="https://www.landschapnoordholland.nl/" target="_blank" rel="noopener" class="logo-carousel-item" tabindex="-1">
-                                <img src="https://www.landschapnoordholland.nl/themes/lnh/images/logo-corporate.svg" alt="" onerror="this.style.display='none'" />
-                                <span>Landschap Noord-Holland</span>
-                            </a>
-                            <a href="https://www.fietsplatform.nl/2024/02/15/noofzaak-tunnel-leyduin/" target="_blank" rel="noopener" class="logo-carousel-item" tabindex="-1">
-                                <img src="https://www.fietsplatform.nl/wp-content/uploads/2023/02/logo_FP_RGB.jpg " alt="" onerror="this.style.display='none'" />
-                                <span>Fietsplatform</span>
-                            </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- BUITENPLAATS LEYDUIN FOTO'S -->
-            <section id="leyduin" class="section section-alt">
-                <div class="container">
-                    <h2>{{ c.leyduin_fotos.title }}</h2>
-                    <p>{{ c.leyduin_fotos.intro }}</p>
-
-                    <div class="photo-gallery" role="list" aria-label="Foto's van Buitenplaats Leyduin">
-                        <figure class="section-figure" role="listitem">
-                            <img
-                                src="{{ '/assets/Ree Leyduin.webp' | relative_url }}"
-                                alt="Ree in het duingebied van Buitenplaats Leyduin bij Heemstede"
-                                loading="lazy"
-                                width="800" height="600"
-                            />
-                            <figcaption>{{ c.leyduin_fotos.img_caption_ree }}</figcaption>
-                        </figure>
-                        <figure class="section-figure" role="listitem">
-                            <img
-                                src="{{ '/assets/De moestuin Leyduin.webp' | relative_url }}"
-                                alt="De moestuin van Buitenplaats Leyduin"
-                                loading="lazy"
-                                width="800" height="600"
-                            />
-                            <figcaption>{{ c.leyduin_fotos.img_caption_moestuin }}</figcaption>
-                        </figure>
-                        <figure class="section-figure" role="listitem">
-                            <img
-                                src="{{ '/assets/Vergezicht Leyduin.webp' | relative_url }}"
-                                alt="Vergezicht over het duinlandschap van Leyduin"
-                                loading="lazy"
-                                width="800" height="600"
-                            />
-                            <figcaption>{{ c.leyduin_fotos.img_caption_vergezicht }}</figcaption>
-                        </figure>
-                    </div>
-
-                    <div class="video-embed">
-                        <p>{{ c.leyduin_fotos.video_caption }}</p>
-                        <div class="video-embed-inner">
-                            <iframe
-                                src="https://www.youtube-nocookie.com/embed/UzNZbPNFmpU"
-                                title="{{ c.leyduin_fotos.video_title }}"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                allowfullscreen
-                                loading="lazy"
-                            ></iframe>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- GEMEENTERAADSVERKIEZINGEN -->
-            <section id="verkiezingen" class="section">
-                <div class="container">
-                    <h2>{{ c.verkiezingen.title }}</h2>
-
-                    <p>{{ c.verkiezingen.para_1 }}</p>
-                    <p>{{ c.verkiezingen.para_2 }}</p>
-                    <ul>
-                        {% for item in c.verkiezingen.items %}
-                        <li>{{ item }}</li>
-                        {% endfor %}
-                    </ul>
-                    <p>{{ c.verkiezingen.para_3 }}</p>
-                    <p>{{ c.verkiezingen.para_4 }}</p>
-                    {% for p in c.verkiezingen.party_summary %}
-                    <p>{{ p }}</p>
-                    {% endfor %}
-
-                    <h3>{{ c.verkiezingen.parties_title }}</h3>
-
-                    <div class="card-grid political-grid">
-                        {% for party in c.verkiezingen.parties %}
-                        <article class="card political-card">
-                            <div class="party-card-header">
-                                <h4><a href="{{ party.url }}" target="_blank" rel="noopener" class="party-card-link">{{ party.name }}</a></h4>
-                                {% if party.logo %}
-                                <a href="{{ party.url }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" class="party-logo-link">
-                                    <img src="{{ party.logo }}" alt="" class="party-logo" loading="lazy" />
-                                </a>
-                                {% endif %}
-                            </div>
-                            <p>{{ party.text }}</p>
-                        </article>
-                        {% endfor %}
-                    </div>
-                </div>
-            </section>
-
-            <!-- EERDERE PLANNEN VOOR EEN OPLOSSING -->
-            <section id="eerdere-plannen" class="section section-alt">
-                <div class="container">
-                    <h2>{{ c.eerdere_plannen.title }}</h2>
-
-                    <figure class="section-figure">
-                        <img
-                            src="{{ '/assets/bord-sluiting-overgang.webp' | relative_url }}"
-                            alt="Protestbord bij de overgang: Deze overgang dreigt te sluiten na meer dan 180 jaar zonder alternatief"
-                            loading="lazy"
-                        />
-                        <figcaption>{{ c.eerdere_plannen.img_caption_bord }}</figcaption>
-                    </figure>
-
-                    <p>{{ c.eerdere_plannen.para_1 }}</p>
-                    <p>{{ c.eerdere_plannen.para_2 }}</p>
-
-                    <figure class="section-figure">
-                        <img
-                            src="{{ '/assets/nieuwe-plek-tunnel.webp' | relative_url }}"
-                            alt="Het weiland naast het pompstation aan de Leidsevaartweg, de beoogde locatie voor de voetgangerstunnel bij Leyduin"
-                            loading="lazy"
-                        />
-                        <figcaption>{{ c.eerdere_plannen.img_caption_weiland }}</figcaption>
-                    </figure>
-
-                    <p>{{ c.eerdere_plannen.img_caption_alverna }}</p>
-
-                    <p>{{ c.eerdere_plannen.para_3 }}</p>
-                    <p>{{ c.eerdere_plannen.para_4 }}</p>
-
-                    <div class="two-col-figures">
-                        <figure class="section-figure">
-                            <img
-                                src="{{ '/assets/petitie-aanbieding-raad.webp' | relative_url }}"
-                                alt="Aanbieding van het burgerinitiatief met 1.678 handtekeningen aan de burgemeester"
-                                loading="lazy"
-                            />
-                            <figcaption>{{ c.eerdere_plannen.img_caption_1 }}</figcaption>
-                        </figure>
-                        <figure class="section-figure">
-                            <img
-                                src="{{ '/assets/krant-massale-steun.webp' | relative_url }}"
-                                alt="Krantenartikel: Massale steun voor aanleg voetgangerstunnel Leyduin"
-                                loading="lazy"
-                            />
-                            <figcaption>{{ c.eerdere_plannen.img_caption_2 }}</figcaption>
-                        </figure>
-                    </div>
-
-                    <p>{{ c.eerdere_plannen.para_5 }}</p>
-
-                    <p>
-                        <a
-                            href="{{ c.eerdere_plannen.raadsbesluit_url }}"
-                            target="_blank"
-                            rel="noopener"
-                            class="source-link"
-                        >{{ c.eerdere_plannen.raadsbesluit_label }}</a>
-                    </p>
-                </div>
-            </section>
-
-            <!-- PLANNING EN VOORTGANG -->
-            <section id="planning" class="section">
-                <div class="container">
-                    <h2>{{ c.planning.title }}</h2>
-                    <p>{{ c.planning.para_1 }}</p>
-                    <p>{{ c.planning.para_2 }}</p>
-                </div>
-            </section>
-
-            <!-- CONTACT & DELEN -->
-            <section id="contact" class="section">
-                <div class="container">
-                    <h2>{{ c.contact.title }}</h2>
-                    <div class="contact-grid">
-                        <div class="contact-item">
-                            <h4>Contactgegevens</h4>
-                            <p>
-                                <a
-                                    href="#"
-                                    class="email-link"
-                                    data-user="burgerinitiatief.leyduin"
-                                    data-domain="gmail.com"
-                                    >Klik hier voor e-mailadres</a
-                                >
-                            </p>
-                        </div>
-                        <div class="contact-item">
-                            <h4>{{ c.contact.share_title }}</h4>
-                            <p>{{ c.contact.share_text }}</p>
-
-                            <!-- Native share: shown via JS when Web Share API is available -->
-                            <button class="share-btn share-btn-native" id="shareNativeBtn" hidden>
-                                <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92c0-1.61-1.31-2.92-2.92-2.92z"/></svg>
-                                Deel via&hellip;
-                            </button>
-
-                            <!-- Fallback share links -->
-                            <div class="share-links">
-                                <a href="https://wa.me/?text=Steun%20het%20Burgerinitiatief%20Leyduin%20voor%20een%20veilige%20voetgangerstunnel%20bij%20Leyduin%20in%20Heemstede%21%20https%3A%2F%2Fburgerinitiatief-leyduin.nl%2F"
-                                   class="share-btn share-btn-whatsapp"
-                                   target="_blank" rel="noopener noreferrer"
-                                   aria-label="Deel via WhatsApp">
-                                    <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true"><path d="M20.52 3.449C18.24 1.245 15.24 0 12.045 0 5.463 0 .104 5.334.101 11.893c0 2.096.549 4.14 1.595 5.945L0 24l6.335-1.652c1.746.943 3.71 1.444 5.71 1.445h.006c6.585 0 11.946-5.336 11.949-11.896.002-3.176-1.24-6.165-3.48-8.448zM12.044 21.785h-.005c-1.774 0-3.513-.476-5.031-1.378l-.361-.214-3.741.975 1.004-3.645-.235-.374a9.86 9.86 0 0 1-1.521-5.26c.001-5.45 4.44-9.884 9.896-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.442 9.885-9.887 9.885zm5.421-7.403c-.297-.149-1.758-.867-2.031-.967-.272-.099-.47-.148-.669.149-.198.297-.767.967-.94 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.521.15-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.273.297-1.04 1.016-1.04 2.479 0 1.463 1.065 2.876 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.307 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/></svg>
-                                    WhatsApp
-                                </a>
-                                <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fburgerinitiatief-leyduin.nl%2F"
-                                   class="share-btn share-btn-facebook"
-                                   target="_blank" rel="noopener noreferrer"
-                                   aria-label="Deel via Facebook">
-                                    <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-                                    Facebook
-                                </a>
-                                <a href="mailto:?subject=Burgerinitiatief%20Leyduin%20%E2%80%93%20Heemstede&body=Hallo%2C%0A%0AIk%20wil%20je%20graag%20wijzen%20op%20het%20Burgerinitiatief%20Leyduin.%20Dit%20initiatief%20pleit%20voor%20een%20veilige%20voetgangerstunnel%20bij%20Leyduin%20in%20Heemstede.%0A%0AMeer%20info%3A%20https%3A%2F%2Fburgerinitiatief-leyduin.nl%2F"
-                                   class="share-btn share-btn-email"
-                                   aria-label="Deel via e-mail">
-                                    <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
-                                    E-mail
-                                </a>
-                            </div>
-
-                            <div class="qr-wrap">
-                                <img src="{{ '/qr-code.webp' | relative_url }}" alt="QR-code van burgerinitiatief-leyduin.nl" class="qr-code" width="160" height="160" loading="lazy" />
-                                <p class="qr-label">Scan de QR-code om de site te delen</p>
-                            </div>
-                        </div>
-                        <div class="contact-item">
-                            <h4>{{ c.contact.sources_title }}</h4>
-                            <ul class="sources-list">
-                                {% for source in c.contact.sources %}
-                                <li>
-                                    <a href="{{ source.url }}" target="_blank" rel="noopener">{{ source.label }}</a>
-                                </li>
-                                {% endfor %}
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </section>
-        </main>
-
-        <!-- FOOTER -->
-        <footer class="site-footer">
-            <div class="container">
-                <p>
-                    &copy; 2025&ndash;2026 Burgerinitiatief Leyduin &mdash;
-                    Heemstede
-                </p>
-                <p class="footer-note">
-                    Deze website is een initiatief van betrokken inwoners en is
-                    niet gelieerd aan de gemeente Heemstede, ProRail of
-                    Landschap Noord-Holland.
-                </p>
-                <p>
-                    Contact:
-                    <a
-                        href="#"
-                        class="email-link"
-                        data-user="burgerinitiatief.leyduin"
-                        data-domain="gmail.com"
-                        >Klik hier voor e-mailadres</a
-                    >
-                </p>
-                <p class="developer-credit">
-                    Website made by <a href="https://github.com/bitwessel" target="_blank" rel="noopener">bitwessel</a>
-                </p>
+            <div class="card-grid">
+                {% for card in c.oplossing.cards %}
+                <article class="card">
+                    <span class="card-icon">{% include icon.html name=card.icon size=32 stroke=1.8 %}</span>
+                    <h3>{{ card.title }}</h3>
+                    <p>{{ card.text }}</p>
+                </article>
+                {% endfor %}
             </div>
-        </footer>
-
-        <!-- FLOATING SHARE BUTTON -->
-        <div class="float-share" id="floatShare">
-            <span class="float-share-toast" id="floatShareToast" aria-live="polite" hidden>Gekopieerd!</span>
-            <button class="float-share-btn" id="floatShareBtn" aria-label="Kopieer link naar pagina">
-                <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" aria-hidden="true"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92c0-1.61-1.31-2.92-2.92-2.92z"/></svg>
-                <span class="float-share-label">Deel link</span>
-            </button>
         </div>
-        <script>
-            // Minimale vanilla JS voor mobiel menu
-            (function () {
-                // Hero start precies onder de (fixed) nav, ook als de nav naar meerdere rijen wrapt
-                var nav = document.querySelector(".main-nav");
-                if (nav) {
-                    var setNavOffset = function () {
-                        document.documentElement.style.setProperty(
-                            "--nav-offset",
-                            nav.offsetHeight + "px",
-                        );
-                    };
-                    setNavOffset();
-                    if (window.ResizeObserver) {
-                        new ResizeObserver(setNavOffset).observe(nav);
-                    } else {
-                        window.addEventListener("resize", setNavOffset);
-                    }
-                }
+    </section>
 
-                var toggle = document.querySelector(".nav-toggle");
-                var links = document.querySelector(".nav-links");
-                if (!toggle || !links) return;
+    <!-- TIJDLIJN -->
+    <section id="tijdlijn" class="section">
+        <div class="container container-narrow">
+            <p class="eyebrow">{{ c.tijdlijn.kicker }}</p>
+            <h2>{{ c.tijdlijn.title }}</h2>
+            <ol class="timeline">
+                {% for t in c.tijdlijn.items %}
+                <li{% if t.highlight %} class="is-highlight"{% endif %}>
+                    <p class="timeline-date">{{ t.date }}</p>
+                    <h3>{{ t.title }}</h3>
+                    <p>{{ t.text }}</p>
+                </li>
+                {% endfor %}
+            </ol>
+            <div class="photo-pair photo-pair-wide">
+                <figure>
+                    <img src="{{ '/assets/petitie-aanbieding-raad.webp' | relative_url }}" alt="Aanbieding van het burgerinitiatief met 1.678 handtekeningen aan de burgemeester" loading="lazy" width="605" height="340" />
+                    <figcaption>{{ c.tijdlijn.img_caption_petitie }}</figcaption>
+                </figure>
+                <figure>
+                    <img src="{{ '/assets/bord-sluiting-overgang.webp' | relative_url }}" alt="Protestbord bij de overgang: deze overgang dreigt te sluiten na meer dan 180 jaar zonder alternatief" loading="lazy" width="1600" height="1093" />
+                    <figcaption>{{ c.tijdlijn.img_caption_bord }}</figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
 
-                toggle.addEventListener("click", function () {
-                    var expanded =
-                        toggle.getAttribute("aria-expanded") === "true";
-                    toggle.setAttribute("aria-expanded", String(!expanded));
-                    links.classList.toggle("open");
-                });
+    <!-- LEYDUIN -->
+    <section id="leyduin" class="section section-dark">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <p class="eyebrow eyebrow-light">{{ c.leyduin.kicker }}</p>
+                    <h2>{{ c.leyduin.title }}</h2>
+                </div>
+                <p>{{ c.leyduin.intro }}</p>
+            </div>
+            <div class="gallery">
+                <figure><img src="{{ '/assets/Vergezicht Leyduin.webp' | relative_url }}" alt="Vergezicht over het duinlandschap van Leyduin" loading="lazy" width="1600" height="1200" /><figcaption>{{ c.leyduin.img_caption_vergezicht }}</figcaption></figure>
+                <figure><img src="{{ '/assets/Ree Leyduin.webp' | relative_url }}" alt="Ree in het duingebied van Leyduin" loading="lazy" width="1200" height="1600" /><figcaption>{{ c.leyduin.img_caption_ree }}</figcaption></figure>
+                <figure><img src="{{ '/assets/De moestuin Leyduin.webp' | relative_url }}" alt="De moestuin van Buitenplaats Leyduin" loading="lazy" width="1600" height="1200" /><figcaption>{{ c.leyduin.img_caption_moestuin }}</figcaption></figure>
+            </div>
+            <a href="{{ c.leyduin.video_url }}" class="video-link" target="_blank" rel="noopener">{% include icon.html name="play" size=22 %}{{ c.leyduin.video_label }}</a>
+        </div>
+    </section>
 
-                // Sluit menu bij klik op link
-                links.querySelectorAll("a").forEach(function (a) {
-                    a.addEventListener("click", function () {
-                        links.classList.remove("open");
-                        toggle.setAttribute("aria-expanded", "false");
-                    });
-                });
-
-                // Smooth scroll (progressieve verbetering)
-                document
-                    .querySelectorAll('a[href^="#"]')
-                    .forEach(function (anchor) {
-                        anchor.addEventListener("click", function (e) {
-                            var target = document.querySelector(
-                                this.getAttribute("href"),
-                            );
-                            if (target) {
-                                e.preventDefault();
-                                var navHeight =
-                                    document.querySelector(
-                                        ".main-nav",
-                                    ).offsetHeight;
-                                var top =
-                                    target.getBoundingClientRect().top +
-                                    window.pageYOffset -
-                                    navHeight -
-                                    12;
-                                window.scrollTo({
-                                    top: top,
-                                    behavior: "smooth",
-                                });
-                                history.pushState(
-                                    null,
-                                    "",
-                                    this.getAttribute("href"),
-                                );
-                            }
-                        });
-                    });
-
-                // Web Share API — toont systeemmenu op telefoon (WhatsApp, Signal, enz.)
-                var shareNativeBtn = document.getElementById('shareNativeBtn');
-                if (shareNativeBtn && navigator.share) {
-                    shareNativeBtn.hidden = false;
-                    shareNativeBtn.addEventListener('click', function () {
-                        navigator.share({
-                            title: 'Voetgangerstunnel Leyduin \u2013 Burgerinitiatief Heemstede',
-                            text: 'Steun het burgerinitiatief voor een veilige voetgangerstunnel bij Leyduin in Heemstede!',
-                            url: 'https://burgerinitiatief-leyduin.nl/'
-                        }).catch(function () {});
-                    });
-                }
-
-                // Floating share button — copy link to clipboard
-                var floatBtn = document.getElementById('floatShareBtn');
-                var floatToast = document.getElementById('floatShareToast');
-                var floatToastTimer;
-                if (floatBtn) {
-                    floatBtn.addEventListener('click', function () {
-                        var url = 'https://burgerinitiatief-leyduin.nl/';
-                        if (navigator.clipboard) {
-                            navigator.clipboard.writeText(url).then(function () {
-                                showFloatToast();
-                            }).catch(function () {});
-                        } else {
-                            try {
-                                var ta = document.createElement('textarea');
-                                ta.value = url;
-                                ta.style.position = 'fixed';
-                                ta.style.opacity = '0';
-                                document.body.appendChild(ta);
-                                ta.focus();
-                                ta.select();
-                                document.execCommand('copy');
-                                document.body.removeChild(ta);
-                                showFloatToast();
-                            } catch (err) {}
-                        }
-                    });
-                    function showFloatToast() {
-                        if (!floatToast) return;
-                        floatToast.hidden = false;
-                        clearTimeout(floatToastTimer);
-                        floatToastTimer = setTimeout(function () {
-                            floatToast.hidden = true;
-                        }, 2000);
-                    }
-                }
-
-                document
-                    .querySelectorAll(".email-link")
-                    .forEach(function (link) {
-                        var user = link.getAttribute("data-user");
-                        var domain = link.getAttribute("data-domain");
-                        if (user && domain) {
-                            var email = user + "@" + domain;
-                            link.href = "mailto:" + email;
-                            link.textContent = email;
-                            link.setAttribute(
-                                "aria-label",
-                                "E-mail naar " + email,
-                            );
-                        }
-                    });
-            })();
-        </script>
-    </body>
-</html>
+    <!-- STEUN -->
+    <section id="steun" class="section">
+        <div class="container">
+            <p class="eyebrow">{{ c.steun.kicker }}</p>
+            <h2>{{ c.steun.title }}</h2>
+            <ul class="supporters">
+                {% for s in c.steun.supporters %}
+                <li><a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.name }}</a></li>
+                {% endfor %}
+            </ul>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>{{ c.steun.share_title }}</h3>
+                    <p>{{ c.steun.share_text }}</p>
+                    {% include share.html message=c.steun.share_message url=site.url %}
+                </div>
+                <div class="info-card">
+                    <h3>{{ c.steun.contact_title }}</h3>
+                    <p>{{ c.steun.contact_text }}</p>
+                    <p><a href="#" class="email-link" data-user="burgerinitiatief.leyduin" data-domain="gmail.com">burgerinitiatief.leyduin [at] gmail.com</a></p>
+                </div>
+                <div class="info-card">
+                    <h3>{{ c.steun.docs_title }}</h3>
+                    <ul class="doc-list">
+                        {% for d in c.steun.docs %}
+                        <li><a href="{{ d.url }}" target="_blank" rel="noopener">{{ d.label }}</a></li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>

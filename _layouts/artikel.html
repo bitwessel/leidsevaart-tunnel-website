@@ -1,0 +1,74 @@
+---
+layout: default
+---
+{%- assign c = site.data.content -%}
+<main id="inhoud" class="container article-page">
+    <nav class="breadcrumb" aria-label="Kruimelpad">
+        <a href="{{ '/' | relative_url }}">Home</a> <span aria-hidden="true">›</span>
+        <a href="{{ '/#actueel' | relative_url }}">Actueel</a> <span aria-hidden="true">›</span>
+        <span aria-current="page">{{ page.breadcrumb | default: page.title }}</span>
+    </nav>
+
+    <header class="article-header">
+        <p class="article-meta">
+            {% if page.tag %}<span class="tag">{{ page.tag }}</span>{% endif %}
+            <span>{% if page.source_label %}{{ page.source_label }}{% else %}{{ page.date | date: '%d-%m-%Y' }}{% endif %}</span>
+        </p>
+        <h1>{{ page.title }}</h1>
+        <p class="lead">{{ page.intro | default: page.description }}</p>
+    </header>
+
+    <div class="article-layout">
+        <article class="article-main">
+            <div class="letter-box">
+                {% if page.body_label %}<p class="eyebrow">{{ page.body_label }}</p>{% endif %}
+                <div class="letter-body">
+                    {{ content }}
+                </div>
+            </div>
+
+            {% if page.context %}
+            <section class="context" aria-labelledby="context-title">
+                <h2 id="context-title">{{ page.context_title }}</h2>
+                {% if page.context_intro %}<p class="context-intro">{{ page.context_intro }}</p>{% endif %}
+                <div class="context-grid">
+                    {% for item in page.context %}
+                    <figure class="context-card">
+                        {% if item.quote %}<blockquote>{{ item.quote }}</blockquote>{% endif %}
+                        {% if item.text %}<p>{{ item.text }}</p>{% endif %}
+                        <figcaption>{{ item.source }}{% if item.url %} <a href="{{ item.url }}" target="_blank" rel="noopener">{{ item.url_label | default: 'Bron' }}</a>{% endif %}</figcaption>
+                    </figure>
+                    {% endfor %}
+                </div>
+            </section>
+            {% endif %}
+        </article>
+
+        <aside class="article-aside">
+            {% if page.image %}
+            <figure class="clipping">
+                <a href="{{ page.pdf_url | default: page.image | relative_url }}" class="clipping-paper" target="_blank" rel="noopener">
+                    <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | escape }}" width="913" height="1640" loading="lazy" />
+                </a>
+                <figcaption>{{ page.image_caption }}{% if page.pdf_url %} Klik voor de hele editie (PDF).{% endif %}</figcaption>
+            </figure>
+            {% endif %}
+
+            <div class="cta-card" id="schrijf">
+                <p class="eyebrow eyebrow-light" data-countdown="short-cap">{{ c.schrijf.kicker }}</p>
+                <h2>{{ c.schrijf.title }}</h2>
+                <p>Een korte e-mail is genoeg. We hebben een voorbeeldbrief klaargezet die u zelf kunt aanpassen.</p>
+                <a href="{% include mailto.html %}" class="btn btn-accent btn-block">{% include icon.html name="mail" size=20 %}Open de voorbeeldbrief</a>
+                <p class="small-note">Naar <a href="mailto:{{ c.schrijf.email }}">{{ c.schrijf.email }}</a> · <a href="{{ '/#schrijf' | relative_url }}">Brief eerst lezen</a></p>
+            </div>
+
+            <div class="info-card info-card-white">
+                <h2 class="h-small">Deel dit bericht</h2>
+                {% assign article_url = page.url | absolute_url %}
+                {% include share.html message=page.share_message url=article_url %}
+            </div>
+        </aside>
+    </div>
+
+    <a href="{{ '/' | relative_url }}" class="back-link">{% include icon.html name="arrow-left" size=18 %}Terug naar de homepage</a>
+</main>

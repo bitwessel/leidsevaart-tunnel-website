@@ -1,144 +1,171 @@
+banner:
+  show: true
+  text: '16 december: de gemeenteraad beslist over het burgerinitiatief'
+  link_label: Schrijf de raad →
 hero:
-  eyebrow: Burgerinitiatief Heemstede
-  title: Een veilige <em>voetgangerstunnel</em> naar Leyduin
-  lead: Sinds de spoorwegovergang in 2024 dichtging, is er geen veilige, directe route meer van de Leidsevaart naar Buitenplaats Leyduin. Een eenvoudige <strong>voetgangerstunnel (met fietsgoot)</strong> onder het spoor brengt het gezonde “ommetje” terug.
-  btn_primary: Waarom een tunneltje?
-  btn_secondary: Contact
+  eyebrow: Eerste burgerinitiatief van Heemstede
+  title: Een veilige voetgangers&shy;tunnel naar Leyduin
+  lead: Sinds de spoorwegovergang op 29 maart 2024 dichtging, is er geen veilige, directe route meer van de Leidsevaart naar Buitenplaats Leyduin. Een eenvoudige <strong>voetgangerstunnel met fietsgoot</strong> onder het spoor brengt het gezonde ommetje terug.
+  btn_primary: Schrijf de gemeenteraad
+  btn_secondary: Lees ons stuk in De Heemsteder
   stats:
-    - value: '1678'
-      label: inwoners tekenden het initiatief
-    - value: '2024'
-      label: overgang definitief gesloten
-    - value: '2026'
-      label: behandeling in de gemeenteraad
-  badge_title: Overgang dicht sinds <b>29 maart 2024</b>
+    - value: '1.678'
+      label: handtekeningen bij indiening
+    - value: +2,5 km
+      label: omweg heen en terug
+    - value: 16 dec
+      label: raadsvergadering
+  badge_title: Overgang dicht sinds 29 maart 2024
   badge_text: Omweg via de drukke Manpadslaan
-  scroll_label: Lees meer
-toegang:
-  title: Doel van het Burgerinitiatief
-  img_caption: Bewoners verzetten zich tegen de komende afsluiting, een zonder alternatief. Foto United Photos/Toussaint Kluiters
-  para_1: |-
-    Met het Burgerinitiatief Leyduin verzoeken de indieners de gemeenteraad van Heemstede na te gaan of de realisatie van een eenvoudige voetgangerstunnel (met fietsgoot) onder het spoor bij Leyduin mogelijk is ter vervanging van de inmiddels afgesloten Niet Actief Beveiligde Overweg (NABO).
+actueel:
+  kicker: Actueel · In de krant
+  read_more: Lees het hele stuk
+  pdf_label: Bekijk de krant (PDF)
+  earlier_title: Eerder in De Heemsteder
+  earlier:
+    - date: 25 nov 2026
+      text: 'Commissie: het college moet de communicatie oppakken en <strong>gaat opnieuw in gesprek met de indieners</strong>.'
+      url: https://www.heemsteder.nl/news_hs/hs48-2026.pdf
+      url_label: p. 30
+    - date: 11 nov 2026
+      text: 'CDA tijdens de begrotingsraad: de initiatiefnemers hebben de aanpak ervaren als <strong>“een koude douche”</strong>.'
+      url: https://www.heemsteder.nl/news_hs/hs46-2026.pdf
+      url_label: p. 4
+schrijf:
+  deadline: '2026-12-16'
+  kicker: Doe mee
+  title: Schrijf de gemeenteraad vóór 16 december
+  lead: Op 16 december staat het burgerinitiatief op de agenda van de gemeenteraad. Laat de raad weten dat een veilige wandeltunnel onder het spoor nodig is. Elke brief telt.
+  steps:
+    - title: Open de voorbeeldbrief
+      text: in uw e-mail met de knop hiernaast.
+    - title: 'Maak hem persoonlijk:'
+      text: vertel waarom ú naar Leyduin wilt kunnen lopen.
+    - title: Verstuur
+      text: 'naar de griffie van de gemeenteraad:'
+  email: griffie@heemstede.nl
+  privacy_note: Brieven aan de raad komen op de lijst van ingekomen stukken en kunnen openbaar worden, met uw persoonsgegevens weggelakt.
+  letter_title: Voorbeeldbrief
+  subject: Burgerinitiatief Leyduin – raadsvergadering 16 december
+  letter: |-
+    Geachte leden van de gemeenteraad,
 
-    Het doel is een veilige, goed bereikbare toegang via een onderdoorgang te realiseren die de verbinding met Leyduin vanaf de Leidsevaart herstelt voor het gezonde en veilige "ommetje" van de vele wandelaars.
-  para_2: |-
-    In het kader van een landelijk veiligheidsprogramma sloot ProRail de onbewaakte spoorwegovergang (NABO) bij Leyduin definitief op 29 maart 2024. 
+    Op 16 december bespreekt u het Burgerinitiatief Leyduin. Sinds de overweg bij Leyduin op 29 maart 2024 is gesloten, is er geen veilige, directe wandelroute meer van de woonwijken naar het landgoed. De omweg via de Manpadslaan is lang en onveilig.
 
-    Sindsdien ontbreekt een veilige en directe toegang voor wandelaars tot Leyduin en het achterliggende duingebied. Met een tunneltje kan deze toegang weer hersteld worden.
+    Ik vraag u: kies voor een veilige verbinding met een eenvoudige wandeltunnel onder het spoor, en onderzoek samen met de initiatiefnemers de mogelijkheid van een rijksbijdrage.
 
-    Het Burgerinitiatief om dit tunneltje op de agenda van de Gemeenteraad te plaatsen, werd ondertekend door 1678 inwoners en is op 17 april 2025 officieel ingediend bij de burgemeester. Verdere bespreking en behandeling vindt plaats na de verkiezingen in 2026.
-gevolgen:
-  title: Gevolgen van de sluiting
-  img_caption_manpad: De smalle en drukke Manpadslaan — de huidige omleiding voor wandelaars.
-  img_caption_verboden: Bord bij de gesloten spoorwegovergang (NABO) bij Leyduin.
-  intro: 'Sinds de afsluiting zijn bezoekers van Buitenplaats Leyduin aangewezen op de bewaakte spoorwegovergang bij de Manpadslaan. Dit leidt tot meerdere problemen:'
+    Met vriendelijke groet,
+    [uw naam]
+    [uw adres in Heemstede]
+  btn_mail: Open in mijn e-mail
+  btn_copy: Kopieer tekst
+  copied: Gekopieerd ✓
+probleem:
+  kicker: Het probleem
+  title: Sinds de sluiting is Leyduin voor wandelaars bijna onbereikbaar
+  intro: ProRail sloot de onbewaakte overweg (NABO) bij Leyduin op 29 maart 2024 als onderdeel van een landelijk veiligheidsprogramma. Er kwam geen alternatief. Wie nu naar Leyduin wil lopen, moet naar de bewaakte overgang bij de Manpadslaan.
+  img_caption_manpad: 'De smalle Manpadslaan: de omleiding van nu.'
+  img_caption_verboden: Bord bij de gesloten overweg.
   items:
-    - 'De omweg is aanzienlijk: vanaf de Amstelbrug in de Rivierenbuurt is de route heen en terug circa 2,5 kilometer langer. Voor wandelaars die een "ommetje" willen maken is dit een grote barrière.'
-    - Wandelaars moeten gebruikmaken van een druk en smal fietspad langs de Leidsevaartweg, ongeschikt voor gecombineerd gebruik door fietsers, wandelaars, kinderwagens, honden en rolstoelen. Zeker met fietsverkeer in twee richtingen en het toegenomen gebruik van elektrische (bak)fietsen en fatbikes.
-    - De route via Manpadslaan is ook een smalle weg zonder veilige loopruimte. Via deze route is het doel voor het maken van een "ommetje" ook geen optie.
-    - In de toekomst zullen er vaker treinen rijden tussen Haarlem en Leiden, waardoor de slagbomen bij de Manpadslaan nog vaker sluiten en de doorstroming verslechtert.
-    - Vanaf de Leidsevaartweg is er vanaf Station Heemstede Aerdenhout tot Bennebroek over 4,5 kilometer slechts 1(!) toegang tot Buitenplaats Leyduin. Oók een risico bij incidenten aan de overgang Manpadslaan.
-  emphasis: 'Kortom: de huidige situatie is onveilig, onpraktisch en ontmoedigt recreatief gebruik van het gebied door wandelaars.'
-doel:
-  title: Waarom een tunneltje?
+    - label: +2,5 km
+      title: Een lange omweg.
+      text: Vanaf de Amstelbrug in de Rivierenbuurt is de route heen en terug zo’n 2,5 km langer. Zo is een ommetje geen ommetje meer.
+    - label: Smal
+      title: Een druk fietspad.
+      text: Wandelaars, kinderwagens, honden en rolstoelen delen het tweerichtingsfietspad langs de Leidsevaartweg met e-bikes en fatbikes.
+    - label: Geen stoep
+      title: De Manpadslaan zelf
+      text: is een smalle weg zonder veilige loopruimte.
+    - label: Vaker dicht
+      title: Meer treinen tussen Haarlem en Leiden
+      text: betekenen dat de slagbomen bij de Manpadslaan nog vaker dicht zijn.
+    - label: 1 op 4,5 km
+      title: Eén toegang op 4,5 km.
+      text: Tussen station Heemstede-Aerdenhout en Bennebroek is er nog maar één toegang tot Leyduin. Bij een incident daar is er geen andere weg.
+oplossing:
+  kicker: De oplossing
+  title: Een eenvoudig tunneltje, geen dure fietstunnel
+  para_1: 'Het burgerinitiatief vraagt de raad om een eenvoudige voetgangerstunnel met fietsgoot onder het spoor. De plek ligt er al: het weiland naast het voormalige pompstation aan de Leidsevaartweg. Gemeente en ProRail tekenden hiervoor in maart 2022 al een intentieovereenkomst.'
+  para_2: Dat plan strandde toen sommige partijen alleen een volwaardige fietstunnel met hellingen wilden. Die bleek te duur, en de eenvoudige variant is nooit besproken.
+  img_caption: 'Het weiland naast het pompstation: de beoogde plek van de tunnel.'
   cards:
-    - icon: 🛡️
+    - icon: shield
       title: Veiligheid
-      text: Een tunneltje scheidt langzaam verkeer volledig van het spoor en geeft daarmee maximale veiligheid voor voetgangers en fietsers. Ook zorgt een tunnel voor veiliger verkeer op het fietspad langs de Leidsevaartweg en op de Manpadslaan.
-    - icon: 🚶
+      text: Wandelaars en fietsers gaan helemaal los van het spoor. Ook het fietspad langs de Leidsevaartweg en de Manpadslaan worden rustiger.
+    - icon: walk
       title: Bereikbaarheid
-      text: De huidige omleiding via de Manspadlaan kost wandelaars aanzienlijk meer tijd. Een tunnel herstelt de korte, directe route naar het natuurgebied.
-    - icon: 🌳
+      text: De korte, directe route van de woonwijken naar het duingebied komt terug.
+    - icon: tree
       title: Recreatie & natuur
-      text: Buitenplaats Leyduin en het achterliggende duingebied zijn van grote recreatieve waarde. Een goede verbinding spreidt de recreatiedruk en maakt de natuur toegankelijk voor meer mensen.
-    - icon: ❤️
+      text: Een goede verbinding spreidt de recreatiedruk en maakt Leyduin toegankelijk voor meer mensen.
+    - icon: heart
       title: Gezondheid
-      text: Wandelen en fietsen in de natuur dragen bij aan lichamelijke en mentale gezondheid. Een directe en veilige route verlaagt de drempel om naar buiten te gaan.
-eerdere_plannen:
-  title: Terugblik
-  img_caption_1: Aanbieding van het burgerinitiatief met 1.678 handtekeningen aan de burgemeester.
-  img_caption_2: Massale steun voor aanleg voetgangerstunnel Leyduin — Haarlems Dagblad.
-  img_caption_weiland: Het weiland naast het pompstation aan de Leidsevaartweg — de beoogde locatie van de tunnel.
-  img_caption_bord: Bewoners verzetten zich tegen de komende afsluiting, een zonder alternatief. Foto United Photos/Toussaint Kluiters
-  img_caption_alverna: "Dát er geen alternatief werd geboden, was extra schrijnend vanwege wat zich 10 jaar eerder afspeelde bij de sluiting van de spoorwegovergang bij het Laantje van Alverna in 2014. Toen kregen inwoners te horen dat de overweg bij Leyduin als alternatief zou blijven bestaan!"
-  para_1: Een aantal jaar vóór de sluiting is al gezocht naar een veilig alternatief. In maart 2022 werd een intentieovereenkomst tussen de gemeente Heemstede en ProRail getekend om een voetgangerstunnel met fietsgoot te bouwen, gesitueerd op het weiland links van het voormalige pompstation langs de Leidsevaartweg.
-  para_2: De bouw van een tunnel is echter nooit gestart. Sommige politieke partijen wilden alleen instemmen met een volwaardige fietstunnel met hellingen voor fietsers en rolstoelrijders. Dit plan bleek financieel onaantrekkelijk en verdween vervolgens van de agenda zonder bespreking van de alternatieve uitvoeringen zoals de voetgangerstunnel met fietsgoot.
-  para_3: |-
-    Toen de overgang definitief werd gesloten en de tunneloptie was geschrapt, is een actiegroep opgericht om hier opnieuw aandacht voor te vragen. 
-    De voetgangerstunnel met fietsgoot is volgens ons - en de vele mensen die ons steun hebben gegeven bij het Burgerinitiatief - de beste oplossing  voor een veilige doorgang naar Leyduin.
-  para_4: Vanuit de Gemeente zijn geen alternatieven of voorzieningen geboden voor een veilige wandelroute naar en toegang tot Leyduin. De wandelaars die een "ommetje" willen maken, blijven weg.  Andere bezoekers van de Buitenplaats Leyduin zijn aangewezen op fiets of auto dan wel het lopen van de extra kilometers naar de spoorwegovergang bij Manpadslaan.
-  para_5: Dit moet anders kunnen! Het Burgerinitiatief bood de mogelijkheid om de tunneloptie opnieuw op de agenda van de Gemeenteraad te krijgen. Toen we merkten dat er veel steun was hiervoor, haalden we binnen korte tijd 1.678 handtekeningen en daarnaast nog vele steunbetuigingen van Heemsteedse inwoners op. Dit was ruim voldoende om het eerste Burgerinitiatief in deze gemeente in te dienen. Het initiatief is in april 2025 aangeboden en staat nu op de agenda van de Gemeenteraad die de haalbaarheid en financiering van de tunneloptie zal onderzoeken.
-  raadsbesluit_label: Bekijk het raadsvoorstel Burgerinitiatief Leyduin (PDF)
-  raadsbesluit_url: https://gemeentebestuur.heemstede.nl/Vergaderingen/Commissie-Ruimte/2025/18-september/20:00/Burgerinitiatief-Leyduin/CONCEPT-raadsvoorstel-Burgerinitiatief-Leyduin.pdf
-ondersteuning:
-  title: Ondersteuning
-  intro: 'Het plan in het Burgerinitiatief wordt ondersteund door onder andere:'
+      text: Een veilige route dichtbij maakt het makkelijker om naar buiten te gaan en te bewegen.
+tijdlijn:
+  kicker: Tijdlijn
+  title: Van belofte in 2014 tot de raad in 2026
   items:
-    - Wandelnet
-    - Te Voet
-    - Landschap Noord-Holland
-leyduin_fotos:
-  title: Buitenplaats Leyduin
-  intro: Leyduin is een prachtig en waardevol natuurgebied direct achter de spoorlijn. Door de sluiting van de overgang is dit gebied voor veel wandelaars onbereikbaar geworden.
-  img_caption_ree: Ree in het duingebied Leyduin.
-  img_caption_moestuin: De moestuin van Buitenplaats Leyduin.
-  img_caption_vergezicht: Vergezicht over Leyduin en het duinlandschap.
-  video_title: Promotiefilmpje Buitenplaats Leyduin
-  video_caption: Bekijk de schoonheid van Leyduin — het duingebied dat bereikbaar moet blijven voor iedereen.
-verkiezingen:
-  title: Gemeenteraadsverkiezingen — 18 maart 2026
-  para_1: Het Burgerinitiatief voor een voetgangerstunnel (met fietsgoot) vanaf het weiland naast het pompstation aan de Leidsevaartweg naar Buitenplaats Leyduin in Heemstede wordt ook gesteund door politieke partijen die inzetten op verkeersveiligheid en duurzame recreatie.
-  para_2: 'In de raad is er aandacht voor de inhoudelijke argumenten:'
-  items:
-    - veiligheid
-    - natuurbeleving
-    - verminderde verkeersdrukte
-    - duurzaam recreatief gebruik
-  para_3: Er wordt ingezet op gesprekken met ProRail en Landschap Noord-Holland over de financiering. De raad heeft gevraagd om een nader onderzoek door het college.
-  para_4: Met het oog op de gemeenteraadsverkiezingen op 18 maart 2026 is het interessant de standpunten van de verschillende partijen na te gaan.
-  party_summary:
-    - Alle politieke partijen in Heemstede die nu deel uitmaken van de raad hebben het Burgerinitiatief gesteund, maar met name <strong>CDA</strong> en <strong>GroenLinks-PvdA</strong> hebben zich de afgelopen jaren sterk gemaakt voor de realisatie van de tunnel en benadrukken tevens het belang ervan in hun verkiezingsprogramma.
-    - Bij de <strong>andere partijen</strong> die nu deel uitmaken van de raad staat er <strong>niets</strong> over de voetgangerstunnel in het verkiezingsprogramma.
-    - De partij <strong>SSH</strong>, die nu geen deel uitmaakt van de raad, is ook voorstander van een tunnel en heeft dat opgenomen in het verkiezingsprogramma.
-  parties_title: Politieke standpunten
-  parties:
-    - name: De Heemsteedse Stemvergelijker
-      url: https://www.stemvergelijker.nl/
-      logo: https://primary.jwwb.nl/public/r/o/o/temp-synyebxcnnbewzvrezfd/image-high-pjvw8q.png?enable-io=true&width=83
-      text: Vergelijk de standpunten van alle Heemsteedse partijen over de voetgangerstunnel en andere lokale thema's — handig als hulpmiddel bij uw stemkeuze op 18 maart.
-    - name: Politiek café Heemstede
-      url: https://www.facebook.com/groups/614886025348830/
-      logo: https://primary.jwwb.nl/public/r/o/o/temp-synyebxcnnbewzvrezfd/image-high-pjvw8q.png?enable-io=true&width=83
-      text: Ontmoetingsplek voor politiek geïnteresseerde Heemsteedenaren. Praat mee over lokale thema's zoals de voetgangerstunnel bij Leyduin.
-    - name: GroenLinks-PvdA
-      url: https://heemstede.groenlinkspvda.nl/standpunt/veilig-verkeer/
-      logo: /assets/groenlinks-pvda-heemstede.webp
-      text: Uitgesproken voorstander. Het afsluiten van de verbinding dwingt mensen vaker de auto te pakken. Het initiatief verbetert veiligheid en vermindert verkeersdruk.
-    - name: CDA
-      url: https://www.cda.nl/noord-holland/heemstede/themas/
-      logo: https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/CDA_logo_2021.svg/1280px-CDA_logo_2021.svg.png
-      text: Benadrukt het belang van een goede en veilige recreatieve verbinding. Heeft met een motie in de raad het onderzoek naar de voetgangerstunnel versneld.
-planning:
-  title: Planning en voortgang
-  para_1: De gewenste einddatum voor afronding van de onderzoeken en verdere uitwerking door de gemeenteraad, zoals verzocht in het Burgerinitiatief, staat gepland voor 2026.
-  para_2: De gemeenteraadsverkiezingen bieden u de kans om het Burgerinitiatief te steunen!
-op_de_hoogte:
-  title: Blijf op de hoogte
-  para_1: Via deze website willen we alle mensen die het Burgerinitiatief gesteund hebben bedanken en op de hoogte houden. Hier delen we informatie over de laatste ontwikkelingen.
-  para_2: 'Voor vragen en suggesties:'
-contact:
-  title: Contact & delen
-  share_title: Deel dit initiatief!
-  share_text: Vertel buren, vrienden en familie over het burgerinitiatief.
-  sources_title: Bronnen en links
-  sources:
-    - label: Raadsvoorstel Burgerinitiatief Leyduin (PDF)
-      url: https://gemeentebestuur.heemstede.nl/Vergaderingen/Commissie-Ruimte/2025/18-september/20:00/Burgerinitiatief-Leyduin/CONCEPT-raadsvoorstel-Burgerinitiatief-Leyduin.pdf
-    - label: Compilatie steunbetuigingen ondersteuners — geanonimiseerd (PDF)
-      url: https://gemeentebestuur.heemstede.nl/Vergaderingen/Conceptagenda-s-raadsvoorstellen-en-collegebesluiten/2025/26-mei/12:00/Burgerinitiatief-Leyduin/BI-Bijlage-2-Compilatie-van-gemailde-teksten-van-ondersteuners-geanonimiseerd.pdf
-    - label: Fietsplatform — Noodzaak Tunnel Leyduin
+    - date: '2014'
+      title: Overgang Laantje van Alverna dicht
+      text: Inwoners krijgen te horen dat de overweg bij Leyduin als alternatief blijft bestaan.
+    - date: Maart 2022
+      title: Intentieovereenkomst gemeente en ProRail
+      text: Afspraak over een voetgangerstunnel met fietsgoot bij het weiland naast het pompstation. De bouw start nooit.
+    - date: 29 maart 2024
+      title: Overweg Leyduin definitief gesloten
+      text: ProRail sluit de onbewaakte overweg. Er komt geen alternatief.
+    - date: 17 april 2025
+      title: Burgerinitiatief ingediend
+      text: Het eerste burgerinitiatief van Heemstede, met 1.678 handtekeningen, aangeboden aan de burgemeester.
+    - date: 18 september 2025
+      title: Commissie Ruimte bespreekt het raadsvoorstel
+      text: Verdere behandeling volgt na de gemeenteraadsverkiezingen van maart 2026.
+    - date: 12 november 2026
+      title: “Voor kennisgeving aangenomen”
+      text: De commissie Ruimte haalt het initiatief van de agenda. Wel moet het college opnieuw met de indieners in gesprek.
+    - date: 9 december 2026
+      title: Ingezonden stuk in De Heemsteder
+      text: '“Teleurgesteld, boos, gefrustreerd en moedeloos”: oproep aan inwoners om de raad te schrijven.'
+      highlight: true
+    - date: 16 december 2026
+      title: Gemeenteraad vergadert
+      text: Het burgerinitiatief staat op de agenda. Schrijf de raad vóór deze datum.
+      highlight: true
+  img_caption_petitie: '17 april 2025: 1.678 handtekeningen aangeboden aan de burgemeester.'
+  img_caption_bord: 'Protest vóór de sluiting. Foto: United Photos/Toussaint Kluiters.'
+leyduin:
+  kicker: Waar het om gaat
+  title: Buitenplaats Leyduin, vlak achter het spoor
+  intro: Een prachtig en waardevol natuurgebied, direct achter de spoorlijn. Door de sluiting is het voor veel wandelaars buiten bereik geraakt.
+  img_caption_vergezicht: Vergezicht over het duinlandschap.
+  img_caption_ree: Ree in het duingebied.
+  img_caption_moestuin: De moestuin van de buitenplaats.
+  video_label: Bekijk de film over Leyduin
+  video_url: https://www.youtube.com/watch?v=UzNZbPNFmpU
+steun:
+  kicker: Steun
+  title: Wie staan erachter?
+  supporters:
+    - name: Wandelnet
+      url: https://www.wandelnet.nl/
+    - name: TeVoet
+      url: https://tevoet.nl/
+    - name: Landschap Noord-Holland
+      url: https://www.landschapnoordholland.nl/
+    - name: Fietsplatform
       url: https://www.fietsplatform.nl/2024/02/15/noofzaak-tunnel-leyduin/
-    - label: Politiek café Heemstede
-      url: https://www.facebook.com/groups/614886025348830/
-    - label: De Heemsteedse Stemvergelijker
-      url: https://www.stemvergelijker.nl/
+  share_title: Deel het initiatief
+  share_text: Vertel buren, vrienden en familie over de tunnel, juist nu, vóór 16 december.
+  share_message: 'Steun het Burgerinitiatief Leyduin: schrijf de gemeenteraad vóór 16 december!'
+  contact_title: Contact
+  contact_text: Vragen, ideeën of wilt u meehelpen? Mail ons.
+  docs_title: Documenten
+  docs:
+    - label: Raadsvoorstel burgerinitiatief (PDF)
+      url: https://gemeentebestuur.heemstede.nl/Vergaderingen/Commissie-Ruimte/2025/18-september/20:00/Burgerinitiatief-Leyduin/CONCEPT-raadsvoorstel-Burgerinitiatief-Leyduin.pdf
+    - label: Steunbetuigingen, geanonimiseerd (PDF)
+      url: https://gemeentebestuur.heemstede.nl/Vergaderingen/Conceptagenda-s-raadsvoorstellen-en-collegebesluiten/2025/26-mei/12:00/Burgerinitiatief-Leyduin/BI-Bijlage-2-Compilatie-van-gemailde-teksten-van-ondersteuners-geanonimiseerd.pdf
+    - label: De Heemsteder, 9 december 2026 (PDF)
+      url: https://www.heemsteder.nl/news_hs/hs50-2026.pdf
+footer:
+  disclaimer: Een initiatief van betrokken inwoners, niet gelieerd aan de gemeente Heemstede, ProRail of Landschap Noord-Holland.

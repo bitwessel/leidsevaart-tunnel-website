@@ -4,13 +4,59 @@ backend:
   branch: main
   base_url: https://sveltia-cms-auth.wessel-steven-willemsen.workers.dev
 
-# No image uploading for now; mods edit text only
+# Afbeeldingen komen in /assets
 media_folder: assets
 public_folder: /assets
 
 locale: nl
 
 collections:
+  # ── NIEUWSBERICHTEN (Actueel) ───────────────────────────────
+  # Het nieuwste bericht verschijnt automatisch in de sectie "Actueel" op de homepage.
+  - name: berichten
+    label: Actueel — berichten
+    label_singular: Bericht
+    folder: _posts
+    create: true
+    slug: '{{year}}-{{month}}-{{day}}-{{slug}}'
+    sortable_fields: [date, title]
+    fields:
+      - { label: Layout, name: layout, widget: hidden, default: artikel }
+      - { label: Titel, name: title, widget: string }
+      - { label: Datum, name: date, widget: datetime, time_format: false, format: 'YYYY-MM-DD' }
+      - { label: Webadres (bijv. /actueel/mijn-bericht/), name: permalink, widget: string }
+      - { label: Label (bijv. In de krant), name: tag, widget: string, required: false }
+      - { label: Bron en datum (bijv. De Heemsteder · 9 december 2026 · pagina 34), name: source_label, widget: string, required: false }
+      - { label: Korte samenvatting (homepage en zoekmachines), name: description, widget: text }
+      - { label: Inleiding boven het artikel, name: intro, widget: text, required: false }
+      - { label: Citaat voor de homepage, name: quote, widget: string, required: false }
+      - label: Kernpunten voor de homepage
+        name: highlights
+        widget: list
+        required: false
+        field: { label: Kernpunt, name: item, widget: string }
+      - { label: Afbeelding (krantenknipsel), name: image, widget: image, required: false }
+      - { label: Beschrijving afbeelding (voor blinden), name: image_alt, widget: string, required: false }
+      - { label: Bijschrift afbeelding, name: image_caption, widget: string, required: false }
+      - { label: Link naar de krant (PDF), name: pdf_url, widget: string, required: false }
+      - { label: Label boven de tekst, name: body_label, widget: string, required: false }
+      - { label: Kruimelpad-titel, name: breadcrumb, widget: string, required: false }
+      - { label: Tekst bij delen, name: share_message, widget: string, required: false }
+      - { label: Kop 'politiek', name: context_title, widget: string, required: false }
+      - { label: Inleiding 'politiek', name: context_intro, widget: string, required: false }
+      - label: Reacties uit de politiek / pers
+        name: context
+        widget: list
+        required: false
+        fields:
+          - { label: Citaat, name: quote, widget: text, required: false }
+          - { label: Tekst, name: text, widget: text, required: false }
+          - { label: Bron (wie, wanneer), name: source, widget: string }
+          - { label: Link, name: url, widget: string, required: false }
+          - { label: Linktekst, name: url_label, widget: string, required: false }
+      - { label: Tekst, name: body, widget: markdown }
+
+  # ── TEKSTEN HOMEPAGE ─────────────────────────────────────────
   - name: pagina
     label: Pagina inhoud
     files:
@@ -18,14 +64,20 @@ collections:
         label: Alle teksten
         file: _data/content.yml
         fields:
+          - label: Oranje balk bovenaan
+            name: banner
+            widget: object
+            fields:
+              - { label: Tonen, name: show, widget: boolean, default: true }
+              - { label: Tekst, name: text, widget: string }
+              - { label: Linktekst, name: link_label, widget: string }
 
-          # ── HERO ──────────────────────────────────────────────
           - label: Hero sectie
             name: hero
             widget: object
             fields:
               - { label: Label boven titel, name: eyebrow, widget: string }
-              - { label: Titel (gebruik <em>..</em> voor accent), name: title, widget: string }
+              - { label: Titel, name: title, widget: string }
               - { label: Introductietekst, name: lead, widget: text }
               - { label: Knop 1 tekst, name: btn_primary, widget: string }
               - { label: Knop 2 tekst, name: btn_secondary, widget: string }
@@ -37,125 +89,138 @@ collections:
                   - { label: Omschrijving, name: label, widget: string }
               - { label: Label op afbeelding (titel), name: badge_title, widget: string }
               - { label: Label op afbeelding (tekst), name: badge_text, widget: string }
-              - { label: Tekst 'lees meer' link, name: scroll_label, widget: string }
 
-          # ── TOEGANG ───────────────────────────────────────────
-          - label: Sectie — Toegang tot Leyduin
-            name: toegang
+          - label: Sectie — Actueel
+            name: actueel
             widget: object
             fields:
-              - { label: Koptitel, name: title, widget: string }
-              - { label: Bijschrift foto, name: img_caption, widget: string }
-              - { label: Alinea 1, name: para_1, widget: text }
-              - { label: Alinea 2, name: para_2, widget: text }
+              - { label: Label boven sectie, name: kicker, widget: string }
+              - { label: Knop 'lees meer', name: read_more, widget: string }
+              - { label: Link naar PDF, name: pdf_label, widget: string }
+              - { label: Kop eerdere berichten, name: earlier_title, widget: string }
+              - label: Eerdere berichten
+                name: earlier
+                widget: list
+                fields:
+                  - { label: Datum, name: date, widget: string }
+                  - { label: Tekst, name: text, widget: text }
+                  - { label: Link, name: url, widget: string, required: false }
+                  - { label: Linktekst, name: url_label, widget: string, required: false }
 
-          # ── GEVOLGEN ──────────────────────────────────────────
-          - label: Sectie — Gevolgen van de sluiting
-            name: gevolgen
+          - label: Sectie — Schrijf de raad
+            name: schrijf
             widget: object
             fields:
-              - { label: Koptitel, name: title, widget: string }
-              - { label: Bijschrift foto, name: img_caption, widget: string }
-              - { label: Inleiding, name: intro, widget: text }
-              - label: Opsommingspunten
+              - { label: Deadline (JJJJ-MM-DD, balk verdwijnt daarna), name: deadline, widget: string }
+              - { label: Label boven titel, name: kicker, widget: string }
+              - { label: Titel, name: title, widget: string }
+              - { label: Introductie, name: lead, widget: text }
+              - label: Stappen
+                name: steps
+                widget: list
+                fields:
+                  - { label: Vet begin, name: title, widget: string }
+                  - { label: Rest van de zin, name: text, widget: string }
+              - { label: E-mailadres griffie, name: email, widget: string }
+              - { label: Privacy-opmerking, name: privacy_note, widget: text }
+              - { label: Kop voorbeeldbrief, name: letter_title, widget: string }
+              - { label: Onderwerp e-mail, name: subject, widget: string }
+              - { label: Voorbeeldbrief, name: letter, widget: text }
+              - { label: Knop e-mail, name: btn_mail, widget: string }
+              - { label: Knop kopiëren, name: btn_copy, widget: string }
+              - { label: Tekst na kopiëren, name: copied, widget: string }
+
+          - label: Sectie — Het probleem
+            name: probleem
+            widget: object
+            fields:
+              - { label: Label boven titel, name: kicker, widget: string }
+              - { label: Titel, name: title, widget: string }
+              - { label: Introductie, name: intro, widget: text }
+              - { label: Bijschrift foto Manpadslaan, name: img_caption_manpad, widget: string }
+              - { label: Bijschrift foto verbodsbord, name: img_caption_verboden, widget: string }
+              - label: Problemen
                 name: items
                 widget: list
-                field: { label: Punt, name: item, widget: text }
-              - { label: Vetgedrukte slotzin, name: emphasis, widget: text }
+                fields:
+                  - { label: Kort label (bijv. +2,5 km), name: label, widget: string }
+                  - { label: Vet begin, name: title, widget: string }
+                  - { label: Tekst, name: text, widget: text }
 
-          # ── EERDERE PLANNEN ───────────────────────────────────
-          - label: Sectie — Eerdere plannen
-            name: eerdere_plannen
+          - label: Sectie — De oplossing
+            name: oplossing
             widget: object
             fields:
-              - { label: Koptitel, name: title, widget: string }
-              - { label: Bijschrift foto links, name: img_caption_1, widget: string }
-              - { label: Bijschrift foto rechts, name: img_caption_2, widget: string }
+              - { label: Label boven titel, name: kicker, widget: string }
+              - { label: Titel, name: title, widget: string }
               - { label: Alinea 1, name: para_1, widget: text }
               - { label: Alinea 2, name: para_2, widget: text }
-              - { label: Alinea 3, name: para_3, widget: text }
-              - { label: Alinea 4, name: para_4, widget: text }
-              - label: Samenvatting partijen (alinea's)
-                name: party_summary
-                widget: list
-                field: { label: Alinea, name: item, widget: text }
-              - { label: Alinea 5, name: para_5, widget: text }
-
-          # ── DOEL ──────────────────────────────────────────────
-          - label: Sectie — Doel van het Burgerinitiatief
-            name: doel
-            widget: object
-            fields:
-              - { label: Koptitel, name: title, widget: string }
-              - { label: Alinea 1, name: para_1, widget: text }
-              - { label: Alinea 2, name: para_2, widget: text }
-              - { label: Kaarten tussenkopje, name: cards_title, widget: string }
-              - label: Kaarten (4 redenen)
+              - { label: Bijschrift foto, name: img_caption, widget: string }
+              - label: Kaarten
                 name: cards
                 widget: list
                 fields:
-                  - { label: Icoon, name: icon, widget: string }
+                  - { label: Icoon, name: icon, widget: select, options: [shield, walk, tree, heart] }
                   - { label: Titel, name: title, widget: string }
                   - { label: Tekst, name: text, widget: text }
 
-          # ── ONDERSTEUNING ─────────────────────────────────────
-          - label: Sectie — Ondersteuning
-            name: ondersteuning
+          - label: Sectie — Tijdlijn
+            name: tijdlijn
             widget: object
             fields:
-              - { label: Koptitel, name: title, widget: string }
-              - { label: Inleiding, name: intro, widget: string }
-              - label: Ondersteunende organisaties
+              - { label: Label boven titel, name: kicker, widget: string }
+              - { label: Titel, name: title, widget: string }
+              - label: Gebeurtenissen
                 name: items
-                widget: list
-                field: { label: Organisatie, name: item, widget: string }
-
-          # ── VERKIEZINGEN ──────────────────────────────────────
-          - label: Sectie — Gemeenteraadsverkiezingen
-            name: verkiezingen
-            widget: object
-            fields:
-              - { label: Koptitel, name: title, widget: string }
-              - { label: Alinea 1, name: para_1, widget: text }
-              - { label: Alinea 2 (inleiding lijst), name: para_2, widget: string }
-              - label: Inhoudelijke argumenten (lijst)
-                name: items
-                widget: list
-                field: { label: Argument, name: item, widget: string }
-              - { label: Alinea 3, name: para_3, widget: text }
-              - { label: Alinea 4, name: para_4, widget: text }
-              - { label: Politieke standpunten koptitel, name: parties_title, widget: string }
-              - label: Politieke partijen
-                name: parties
                 widget: list
                 fields:
-                  - { label: Partijnaam, name: name, widget: string }
-                  - { label: Standpunt, name: text, widget: text }
+                  - { label: Datum, name: date, widget: string }
+                  - { label: Titel, name: title, widget: string }
+                  - { label: Tekst, name: text, widget: text }
+                  - { label: Oranje markeren, name: highlight, widget: boolean, required: false, default: false }
+              - { label: Bijschrift foto aanbieding, name: img_caption_petitie, widget: string }
+              - { label: Bijschrift foto protestbord, name: img_caption_bord, widget: string }
 
-          # ── PLANNING ──────────────────────────────────────────
-          - label: Sectie — Planning en voortgang
-            name: planning
+          - label: Sectie — Buitenplaats Leyduin
+            name: leyduin
             widget: object
             fields:
-              - { label: Koptitel, name: title, widget: string }
-              - { label: Alinea 1, name: para_1, widget: text }
-              - { label: Alinea 2, name: para_2, widget: text }
+              - { label: Label boven titel, name: kicker, widget: string }
+              - { label: Titel, name: title, widget: string }
+              - { label: Introductie, name: intro, widget: text }
+              - { label: Bijschrift vergezicht, name: img_caption_vergezicht, widget: string }
+              - { label: Bijschrift ree, name: img_caption_ree, widget: string }
+              - { label: Bijschrift moestuin, name: img_caption_moestuin, widget: string }
+              - { label: Tekst videolink, name: video_label, widget: string }
+              - { label: Link video, name: video_url, widget: string }
 
-          # ── OP DE HOOGTE ──────────────────────────────────────
-          - label: Sectie — Blijf op de hoogte
-            name: op_de_hoogte
+          - label: Sectie — Steun, delen & contact
+            name: steun
             widget: object
             fields:
-              - { label: Koptitel, name: title, widget: string }
-              - { label: Alinea 1, name: para_1, widget: text }
-              - { label: Alinea 2 (voor e-mailadres), name: para_2, widget: string }
-
-          # ── CONTACT ───────────────────────────────────────────
-          - label: Sectie — Contact & delen
-            name: contact
-            widget: object
-            fields:
-              - { label: Koptitel, name: title, widget: string }
-              - { label: Delen koptitel, name: share_title, widget: string }
+              - { label: Label boven titel, name: kicker, widget: string }
+              - { label: Titel, name: title, widget: string }
+              - label: Ondersteuners
+                name: supporters
+                widget: list
+                fields:
+                  - { label: Naam, name: name, widget: string }
+                  - { label: Website, name: url, widget: string }
+              - { label: Delen kop, name: share_title, widget: string }
               - { label: Delen tekst, name: share_text, widget: text }
-              - { label: Bronnen koptitel, name: sources_title, widget: string }
+              - { label: Tekst die meegestuurd wordt bij delen, name: share_message, widget: string }
+              - { label: Contact kop, name: contact_title, widget: string }
+              - { label: Contact tekst, name: contact_text, widget: text }
+              - { label: Documenten kop, name: docs_title, widget: string }
+              - label: Documenten
+                name: docs
+                widget: list
+                fields:
+                  - { label: Omschrijving, name: label, widget: string }
+                  - { label: Link, name: url, widget: string }
+
+          - label: Footer
+            name: footer
+            widget: object
+            fields:
+              - { label: Disclaimer, name: disclaimer, widget: text }
