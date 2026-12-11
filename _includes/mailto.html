@@ -1,0 +1,2 @@
+{%- assign s = site.data.content.schrijf -%}
+mailto:{{ s.email }}?subject={{ s.subject | url_encode | replace: '+', '%20' }}&amp;body={{ s.letter | url_encode | replace: '+', '%20' }}

@@ -1,0 +1,9 @@
+{%- assign share_url = include.url | default: site.url -%}
+{%- assign share_text = include.message | append: ' ' | append: share_url -%}
+<div class="share-links">
+    <button type="button" class="chip" data-native-share data-share-url="{{ share_url }}" data-share-text="{{ include.message | escape }}" hidden>{% include icon.html name="share" size=18 %}Deel via…</button>
+    <a class="chip" href="https://wa.me/?text={{ share_text | url_encode | replace: '+', '%20' }}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    <a class="chip" href="https://www.facebook.com/sharer/sharer.php?u={{ share_url | url_encode }}" target="_blank" rel="noopener noreferrer">Facebook</a>
+    <a class="chip" href="mailto:?subject={{ 'Burgerinitiatief Leyduin' | url_encode | replace: '+', '%20' }}&amp;body={{ share_text | url_encode | replace: '+', '%20' }}">E-mail</a>
+    <button type="button" class="chip" data-copy-text="{{ share_url }}" data-copied-label="Link gekopieerd ✓" hidden>Kopieer link</button>
+</div>
